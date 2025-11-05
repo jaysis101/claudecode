@@ -1,0 +1,1229 @@
+{
+  "standard": "IEC 62443-3-3",
+  "version": "2013",
+  "description": "System security requirements and security levels",
+  "foundationalRequirements": [
+    {
+      "id": "FR1",
+      "name": "Identification and authentication control (IAC)",
+      "description": "Ensures that users, processes, and devices are identified and authenticated before accessing the system",
+      "systemRequirements": [
+        {
+          "id": "SR1.1",
+          "name": "Human user identification and authentication",
+          "description": "The control system shall provide the capability to identify and authenticate all human users",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication for untrusted networks"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication for untrusted networks", "RE3: Multifactor authentication for all interfaces"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication for untrusted networks", "RE3: Multifactor authentication for all interfaces"]
+            }
+          }
+        },
+        {
+          "id": "SR1.2",
+          "name": "Software process and device identification and authentication",
+          "description": "The control system shall provide the capability to identify and authenticate all software processes and devices",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Unique identification and authentication", "RE2: Multifactor authentication"]
+            }
+          }
+        },
+        {
+          "id": "SR1.3",
+          "name": "Account management",
+          "description": "The control system shall provide the capability to support the management of all accounts",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Support for account management"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Support for account management", "RE2: Automated account management"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Support for account management", "RE2: Automated account management"]
+            }
+          }
+        },
+        {
+          "id": "SR1.4",
+          "name": "Identifier management",
+          "description": "The control system shall provide the capability to manage identifiers",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Unique identifiers"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Unique identifiers"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Unique identifiers"]
+            }
+          }
+        },
+        {
+          "id": "SR1.5",
+          "name": "Authenticator management",
+          "description": "The control system shall provide the capability to manage authenticators",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for authenticators", "RE2: Password generation and lifetime restrictions"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for authenticators", "RE2: Password generation and lifetime restrictions"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for authenticators", "RE2: Password generation and lifetime restrictions"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for authenticators", "RE2: Password generation and lifetime restrictions"]
+            }
+          }
+        },
+        {
+          "id": "SR1.6",
+          "name": "Wireless access management",
+          "description": "The control system shall provide the capability to manage wireless access",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Authentication by wireless devices"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Authentication by wireless devices"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Authentication by wireless devices"]
+            }
+          }
+        },
+        {
+          "id": "SR1.7",
+          "name": "Strength of password-based authentication",
+          "description": "The control system shall provide password-based authentication that supports password strength",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Strength of password-based authentication"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Strength of password-based authentication"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Strength of password-based authentication"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Strength of password-based authentication"]
+            }
+          }
+        },
+        {
+          "id": "SR1.8",
+          "name": "Public key infrastructure certificates",
+          "description": "The control system shall provide the capability to validate certificates",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Certificate validation"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Certificate validation", "RE2: Certificate revocation"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Certificate validation", "RE2: Certificate revocation"]
+            }
+          }
+        },
+        {
+          "id": "SR1.9",
+          "name": "Strength of public key authentication",
+          "description": "The control system shall provide public key-based authentication mechanisms",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for public keys"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for public keys"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Hardware security for public keys"]
+            }
+          }
+        },
+        {
+          "id": "SR1.10",
+          "name": "Authenticator feedback",
+          "description": "The control system shall obscure feedback of authentication information",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Obscure authentication feedback"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Obscure authentication feedback"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Obscure authentication feedback"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Obscure authentication feedback"]
+            }
+          }
+        },
+        {
+          "id": "SR1.11",
+          "name": "Unsuccessful login attempts",
+          "description": "The control system shall enforce limits on unsuccessful authentication attempts",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Account lockout"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Account lockout", "RE2: Notification of account lockout"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Account lockout", "RE2: Notification of account lockout"]
+            }
+          }
+        },
+        {
+          "id": "SR1.12",
+          "name": "System use notification",
+          "description": "The control system shall display a system use notification message",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: System use notification"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: System use notification"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: System use notification"]
+            }
+          }
+        },
+        {
+          "id": "SR1.13",
+          "name": "Access via untrusted networks",
+          "description": "The control system shall enforce access restrictions associated with access via untrusted networks",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic protection for access via untrusted networks"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic protection for access via untrusted networks"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic protection for access via untrusted networks"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR2",
+      "name": "Use control (UC)",
+      "description": "Ensures that users are authorized to perform requested actions",
+      "systemRequirements": [
+        {
+          "id": "SR2.1",
+          "name": "Authorization enforcement",
+          "description": "The control system shall enforce assigned authorizations for controlling access",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Authorization enforcement for all users"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Authorization enforcement for all users", "RE2: Permission mapping to roles"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Authorization enforcement for all users", "RE2: Permission mapping to roles"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Authorization enforcement for all users", "RE2: Permission mapping to roles"]
+            }
+          }
+        },
+        {
+          "id": "SR2.2",
+          "name": "Wireless use control",
+          "description": "The control system shall enforce authorization policy for wireless connections",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for wireless connections"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for wireless connections"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for wireless connections"]
+            }
+          }
+        },
+        {
+          "id": "SR2.3",
+          "name": "Use control for portable and mobile devices",
+          "description": "The control system shall enforce authorization policy for portable and mobile devices",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for portable devices"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for portable devices"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for portable devices"]
+            }
+          }
+        },
+        {
+          "id": "SR2.4",
+          "name": "Mobile code",
+          "description": "The control system shall enforce authorization policy for mobile code",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for mobile code"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for mobile code"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Authorization for mobile code"]
+            }
+          }
+        },
+        {
+          "id": "SR2.5",
+          "name": "Session lock",
+          "description": "The control system shall provide the capability to lock sessions after a defined period of inactivity",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Session lock"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Session lock"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Session lock"]
+            }
+          }
+        },
+        {
+          "id": "SR2.6",
+          "name": "Remote session termination",
+          "description": "The control system shall provide the capability to terminate remote sessions",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Terminate remote sessions"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Terminate remote sessions"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Terminate remote sessions"]
+            }
+          }
+        },
+        {
+          "id": "SR2.7",
+          "name": "Concurrent session control",
+          "description": "The control system shall limit the number of concurrent sessions",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Limit concurrent sessions"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Limit concurrent sessions"]
+            }
+          }
+        },
+        {
+          "id": "SR2.8",
+          "name": "Auditable events",
+          "description": "The control system shall provide the capability to generate audit records for defined auditable events",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Auditable events"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Auditable events", "RE2: User identity association"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Auditable events", "RE2: User identity association", "RE3: Complete audit record generation"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Auditable events", "RE2: User identity association", "RE3: Complete audit record generation"]
+            }
+          }
+        },
+        {
+          "id": "SR2.9",
+          "name": "Audit storage capacity",
+          "description": "The control system shall allocate sufficient audit record storage capacity",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Warn when audit record storage capacity threshold reached"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Warn when audit record storage capacity threshold reached"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Warn when audit record storage capacity threshold reached"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Warn when audit record storage capacity threshold reached", "RE2: Configurable action when storage limit is reached"]
+            }
+          }
+        },
+        {
+          "id": "SR2.10",
+          "name": "Response to audit processing failures",
+          "description": "The control system shall respond to audit processing failures",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Warn on audit failure"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Warn on audit failure", "RE2: Configurable action on audit failure"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Warn on audit failure", "RE2: Configurable action on audit failure"]
+            }
+          }
+        },
+        {
+          "id": "SR2.11",
+          "name": "Timestamps",
+          "description": "The control system shall provide timestamps on audit records",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Timing records"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Timing records"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Timing records"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Timing records"]
+            }
+          }
+        },
+        {
+          "id": "SR2.12",
+          "name": "Non-repudiation",
+          "description": "The control system shall provide the capability to support non-repudiation of transmitted data",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Non-repudiation"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR3",
+      "name": "System integrity (SI)",
+      "description": "Ensures the integrity of the control system",
+      "systemRequirements": [
+        {
+          "id": "SR3.1",
+          "name": "Communication integrity",
+          "description": "The control system shall protect the integrity of transmitted information",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Protection against accidental corruption"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Protection against accidental corruption", "RE2: Detection of integrity violations"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Protection against accidental corruption", "RE2: Detection of integrity violations", "RE3: Cryptographic protection"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Protection against accidental corruption", "RE2: Detection of integrity violations", "RE3: Cryptographic protection"]
+            }
+          }
+        },
+        {
+          "id": "SR3.2",
+          "name": "Malicious code protection",
+          "description": "The control system shall provide mechanisms to protect against malicious code",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Malicious code protection"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Malicious code protection", "RE2: Central management and reporting"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Malicious code protection", "RE2: Central management and reporting"]
+            }
+          }
+        },
+        {
+          "id": "SR3.3",
+          "name": "Security functionality verification",
+          "description": "The control system shall verify the intended operation of security functions",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations", "RE2: Automated response to integrity violations"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations", "RE2: Automated response to integrity violations"]
+            }
+          }
+        },
+        {
+          "id": "SR3.4",
+          "name": "Software and information integrity",
+          "description": "The control system shall provide the capability to detect unauthorized changes to software and information",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations", "RE2: Automated response to integrity violations"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations", "RE2: Automated response to integrity violations", "RE3: Automated monitoring"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Automated notification of integrity violations", "RE2: Automated response to integrity violations", "RE3: Automated monitoring"]
+            }
+          }
+        },
+        {
+          "id": "SR3.5",
+          "name": "Input validation",
+          "description": "The control system shall validate the accuracy, completeness and validity of data",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Check input for validity"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Check input for validity"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Check input for validity"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Check input for validity"]
+            }
+          }
+        },
+        {
+          "id": "SR3.6",
+          "name": "Deterministic output",
+          "description": "The control system shall fail to a secure state in the case of a system failure",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Deterministic failure"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Deterministic failure"]
+            }
+          }
+        },
+        {
+          "id": "SR3.7",
+          "name": "Error handling",
+          "description": "The control system shall prevent the exposure of information caused by error messages",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Information exposure through error messages"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Information exposure through error messages"]
+            }
+          }
+        },
+        {
+          "id": "SR3.8",
+          "name": "Session integrity",
+          "description": "The control system shall protect the integrity of sessions",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Invalidate session IDs at logoff"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Invalidate session IDs at logoff", "RE2: Randomize session IDs"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Invalidate session IDs at logoff", "RE2: Randomize session IDs", "RE3: Unique session IDs"]
+            }
+          }
+        },
+        {
+          "id": "SR3.9",
+          "name": "Protection of audit information",
+          "description": "The control system shall protect audit information and audit tools",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Protect audit records"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Protect audit records", "RE2: Backup of audit records"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Protect audit records", "RE2: Backup of audit records"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Protect audit records", "RE2: Backup of audit records", "RE3: Cryptographic protection of audit information"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR4",
+      "name": "Data confidentiality (DC)",
+      "description": "Ensures the confidentiality of information on communication channels and in data repositories",
+      "systemRequirements": [
+        {
+          "id": "SR4.1",
+          "name": "Information confidentiality",
+          "description": "The control system shall provide the capability to protect the confidentiality of information",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Protection of confidentiality at rest"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Protection of confidentiality at rest", "RE2: Cryptographic protection of confidentiality at rest"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Protection of confidentiality at rest", "RE2: Cryptographic protection of confidentiality at rest"]
+            }
+          }
+        },
+        {
+          "id": "SR4.2",
+          "name": "Information persistence",
+          "description": "The control system shall provide the capability to prevent the unauthorized release of information",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Purge data"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Purge data"]
+            }
+          }
+        },
+        {
+          "id": "SR4.3",
+          "name": "Use of cryptography",
+          "description": "The control system shall use cryptographic mechanisms",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic standards"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic standards", "RE2: Cryptographic key management"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Cryptographic standards", "RE2: Cryptographic key management"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR5",
+      "name": "Restricted data flow (RDF)",
+      "description": "Segments the control system via zones and conduits",
+      "systemRequirements": [
+        {
+          "id": "SR5.1",
+          "name": "Network segmentation",
+          "description": "The control system shall provide the capability to segment the network",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Physically or logically separate networks"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Physically or logically separate networks", "RE2: Independent operation of separated networks"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Physically or logically separate networks", "RE2: Independent operation of separated networks"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Physically or logically separate networks", "RE2: Independent operation of separated networks"]
+            }
+          }
+        },
+        {
+          "id": "SR5.2",
+          "name": "Zone boundary protection",
+          "description": "The control system shall monitor and control communications at zone boundaries",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Deny by default, allow by exception"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Deny by default, allow by exception", "RE2: Island mode"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Deny by default, allow by exception", "RE2: Island mode", "RE3: Fail close"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Deny by default, allow by exception", "RE2: Island mode", "RE3: Fail close"]
+            }
+          }
+        },
+        {
+          "id": "SR5.3",
+          "name": "General purpose person-to-person communication restrictions",
+          "description": "The control system shall prohibit general purpose person-to-person communication",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Prevent use of general purpose communications"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Prevent use of general purpose communications"]
+            }
+          }
+        },
+        {
+          "id": "SR5.4",
+          "name": "Application partitioning",
+          "description": "The control system shall separate user functionality from system management functionality",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Separate domains for system management"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Separate domains for system management"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Separate domains for system management"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR6",
+      "name": "Timely response to events (TRE)",
+      "description": "Ensures that events are responded to in a timely manner",
+      "systemRequirements": [
+        {
+          "id": "SR6.1",
+          "name": "Audit log accessibility",
+          "description": "The control system shall provide the capability for authorized humans to review audit logs",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Per-component or system-wide audit review"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Per-component or system-wide audit review", "RE2: Ability to sort and search audit records"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Per-component or system-wide audit review", "RE2: Ability to sort and search audit records"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Per-component or system-wide audit review", "RE2: Ability to sort and search audit records"]
+            }
+          }
+        },
+        {
+          "id": "SR6.2",
+          "name": "Continuous monitoring",
+          "description": "The control system shall monitor events continuously",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Automated monitoring"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Automated monitoring", "RE2: Centralized review and analysis"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Automated monitoring", "RE2: Centralized review and analysis", "RE3: Automated alerts"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR7",
+      "name": "Resource availability (RA)",
+      "description": "Ensures the availability of the control system against denial of service",
+      "systemRequirements": [
+        {
+          "id": "SR7.1",
+          "name": "Denial of service protection",
+          "description": "The control system shall provide the capability to protect against denial of service attacks",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Protect against or limit the effects of DoS attacks"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Protect against or limit the effects of DoS attacks", "RE2: Manage excess capacity, bandwidth or redundancy"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Protect against or limit the effects of DoS attacks", "RE2: Manage excess capacity, bandwidth or redundancy"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Protect against or limit the effects of DoS attacks", "RE2: Manage excess capacity, bandwidth or redundancy"]
+            }
+          }
+        },
+        {
+          "id": "SR7.2",
+          "name": "Resource management",
+          "description": "The control system shall provide the capability to limit the use of resources",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Limit resource use by user or process"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Limit resource use by user or process", "RE2: Resource management per user group or process group"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Limit resource use by user or process", "RE2: Resource management per user group or process group"]
+            }
+          }
+        },
+        {
+          "id": "SR7.3",
+          "name": "Control system backup",
+          "description": "The control system shall provide the capability to backup system-level and control system application information",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Backup of critical system information"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Backup of critical system information", "RE2: Automated backup"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Backup of critical system information", "RE2: Automated backup", "RE3: Backup verification"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Backup of critical system information", "RE2: Automated backup", "RE3: Backup verification"]
+            }
+          }
+        },
+        {
+          "id": "SR7.4",
+          "name": "Control system recovery and reconstitution",
+          "description": "The control system shall provide the capability to recover and reconstitute to a known secure state",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Recover and reconstitute to known secure state"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Recover and reconstitute to known secure state", "RE2: Automated recovery"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Recover and reconstitute to known secure state", "RE2: Automated recovery"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Recover and reconstitute to known secure state", "RE2: Automated recovery"]
+            }
+          }
+        },
+        {
+          "id": "SR7.5",
+          "name": "Emergency power",
+          "description": "The control system shall provide an emergency power source",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL3": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Provide emergency power"]
+            }
+          }
+        },
+        {
+          "id": "SR7.6",
+          "name": "Network and security configuration settings",
+          "description": "The control system shall provide the capability to manage network and security configuration settings",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Machine-readable configuration settings"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Machine-readable configuration settings", "RE2: Automated configuration monitoring"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Machine-readable configuration settings", "RE2: Automated configuration monitoring"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Machine-readable configuration settings", "RE2: Automated configuration monitoring"]
+            }
+          }
+        },
+        {
+          "id": "SR7.7",
+          "name": "Least functionality",
+          "description": "The control system shall provide only essential capabilities",
+          "securityLevels": {
+            "SL1": {
+              "required": true,
+              "enhancements": ["RE1: Restrict or disable ports, protocols and services"]
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Restrict or disable ports, protocols and services"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Restrict or disable ports, protocols and services", "RE2: Prevent program execution"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Restrict or disable ports, protocols and services", "RE2: Prevent program execution"]
+            }
+          }
+        },
+        {
+          "id": "SR7.8",
+          "name": "Control system component inventory",
+          "description": "The control system shall maintain an inventory of control system components",
+          "securityLevels": {
+            "SL1": {
+              "required": false,
+              "enhancements": []
+            },
+            "SL2": {
+              "required": true,
+              "enhancements": ["RE1: Automated component inventory"]
+            },
+            "SL3": {
+              "required": true,
+              "enhancements": ["RE1: Automated component inventory", "RE2: Automated unauthorized component detection"]
+            },
+            "SL4": {
+              "required": true,
+              "enhancements": ["RE1: Automated component inventory", "RE2: Automated unauthorized component detection"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
