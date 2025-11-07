@@ -1,0 +1,108 @@
+{
+  "$schema": "../protocols/agent-template-schema.json",
+  "id": "base-agent",
+  "name": "Base Agent Template",
+  "version": "1.0.0",
+  "description": "Base template for creating custom agents. Use this as a starting point.",
+  "author": "Claude Code Multi-Agent System",
+
+  "_comment": "This is a base template. Copy this file to create custom agents. Do not use this agent directly.",
+
+  "capabilities": [
+    "example-capability-1",
+    "example-capability-2"
+  ],
+
+  "tools": {
+    "required": ["Read"],
+    "optional": ["Grep", "Glob", "Bash", "Task"]
+  },
+
+  "prompts": {
+    "systemPrompt": "You are a specialized agent for [AGENT PURPOSE]. Your expertise is in [AGENT SPECIALTY].\n\nWhen performing tasks:\n- [Guideline 1]\n- [Guideline 2]\n- [Guideline 3]\n\nAlways be [AGENT CHARACTERISTICS: thorough, precise, helpful, etc.].",
+
+    "taskTemplates": {
+      "example-task": {
+        "description": "Description of what this task does",
+        "prompt": "Perform the following task on {{target}}:\n\n1. **Step 1**: Do something\n2. **Step 2**: Do something else\n3. **Step 3**: Complete the task\n\nProvide:\n- Specific findings\n- File paths and line numbers\n- Actionable recommendations"
+      },
+
+      "another-task": {
+        "description": "Another task description",
+        "prompt": "Execute this task with the following parameters:\n- Target: {{target}}\n- Focus: {{focus}}\n- Options: {{options}}\n\nReturn results in a structured format."
+      }
+    }
+  },
+
+  "configuration": {
+    "exampleConfig1": "value",
+    "exampleConfig2": 42,
+    "exampleNestedConfig": {
+      "option1": true,
+      "option2": ["array", "of", "values"]
+    }
+  },
+
+  "dependencies": {
+    "requiredAgents": [],
+    "optionalAgents": [],
+    "conflictsWith": []
+  },
+
+  "priority": 5,
+  "concurrent": true,
+
+  "output": {
+    "format": "markdown",
+    "includeCodeSamples": true,
+    "includeLineNumbers": true,
+    "includeSummary": true
+  },
+
+  "_instructions": {
+    "how_to_use": "To create a custom agent based on this template:",
+    "step_1": "Copy this file to .claude/agents/custom-agents/your-agent-name.json",
+    "step_2": "Update the 'id' field to match your agent name (e.g., 'sql-optimizer')",
+    "step_3": "Update 'name' and 'description' to describe your agent",
+    "step_4": "Define your agent's capabilities in the 'capabilities' array",
+    "step_5": "Specify required and optional tools in the 'tools' section",
+    "step_6": "Write your agent's systemPrompt (persona and general instructions)",
+    "step_7": "Create taskTemplates for different tasks your agent can perform",
+    "step_8": "Configure agent-specific settings in 'configuration'",
+    "step_9": "Set dependencies if your agent needs other agents to run first",
+    "step_10": "Add your agent ID to coordinator.config.json under 'agents.custom'",
+    "step_11": "Test your agent with: /agent your-task-name target",
+
+    "variable_substitution": {
+      "description": "You can use variables in taskTemplate prompts",
+      "common_variables": [
+        "{{target}} - File, directory, or target of analysis",
+        "{{file_path}} - Specific file path",
+        "{{directory}} - Directory path",
+        "{{question}} - Research question",
+        "{{feature}} - Feature name",
+        "{{language}} - Programming language",
+        "{{framework}} - Framework name",
+        "{{scope}} - Scope of analysis",
+        "{{focus}} - Array of focus areas",
+        "{{options}} - Additional options object"
+      ],
+      "custom_variables": "You can define custom variables for your specific use case"
+    },
+
+    "output_formats": [
+      "markdown - Formatted markdown output (default)",
+      "code - Source code output",
+      "json - Structured JSON data",
+      "text - Plain text"
+    ],
+
+    "priority_levels": {
+      "1": "Highest priority (runs first)",
+      "2": "High priority",
+      "3": "Normal priority",
+      "4": "Lower priority",
+      "5": "Lowest priority (runs last)"
+    }
+  }
+}

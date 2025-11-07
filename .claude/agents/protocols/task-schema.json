@@ -1,0 +1,303 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Multi-Agent Task Schema",
+  "description": "Schema for tasks executed by the multi-agent coordinator system",
+  "type": "object",
+  "required": ["taskId", "type", "requester", "timestamp", "status"],
+  "properties": {
+    "taskId": {
+      "type": "string",
+      "description": "Unique identifier for the task (UUID or generated ID)",
+      "pattern": "^[a-zA-Z0-9-_]+$"
+    },
+    "type": {
+      "type": "string",
+      "description": "Type of task being executed",
+      "examples": [
+        "analyze-file-structure",
+        "review-code",
+        "generate-tests",
+        "generate-readme",
+        "research-question"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["critical", "high", "normal", "low"],
+      "default": "normal",
+      "description": "Task priority level"
+    },
+    "requester": {
+      "type": "string",
+      "description": "Who/what requested this task",
+      "examples": ["main-claude", "user", "agent:file-analyzer"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the task was created (ISO 8601 format)"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Task-specific parameters and configuration",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Primary target for the task (file, directory, or query)",
+          "examples": ["src/app.js", "backend/", "How does auth work?"]
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["file", "directory", "entire-project", "custom"],
+          "description": "Scope of the analysis or operation"
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Specific aspects to focus on",
+          "examples": [["security", "performance"], ["dependencies", "architecture"]]
+        },
+        "options": {
+          "type": "object",
+          "description": "Additional task-specific options",
+          "additionalProperties": true
+        },
+        "constraints": {
+          "type": "object",
+          "description": "Constraints for task execution",
+          "properties": {
+            "timeLimit": {
+              "type": "integer",
+              "description": "Maximum execution time in milliseconds",
+              "minimum": 0,
+              "default": 300000
+            },
+            "maxFiles": {
+              "type": "integer",
+              "description": "Maximum number of files to analyze",
+              "minimum": 1,
+              "default": 100
+            },
+            "maxDepth": {
+              "type": "integer",
+              "description": "Maximum directory depth to traverse",
+              "minimum": 1,
+              "default": 10
+            }
+          }
+        }
+      }
+    },
+    "assignedAgents": {
+      "type": "array",
+      "description": "Agents assigned to work on this task",
+      "items": {
+        "type": "object",
+        "required": ["agentId", "subTask", "status"],
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "ID of the assigned agent",
+            "examples": ["file-analyzer", "code-reviewer", "test-generator"]
+          },
+          "subTask": {
+            "type": "string",
+            "description": "Specific sub-task for this agent",
+            "examples": ["analyze-structure", "review-file", "generate-unit-tests"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in-progress", "completed", "failed", "cancelled"],
+            "description": "Current status of this agent's work"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Execution priority (1=highest)",
+            "minimum": 1,
+            "default": 1
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When this agent started working"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When this agent completed work"
+          },
+          "result": {
+            "type": "object",
+            "description": "Agent's result output",
+            "properties": {
+              "success": {
+                "type": "boolean",
+                "description": "Whether the task succeeded"
+              },
+              "output": {
+                "type": "string",
+                "description": "Agent's output (markdown, code, or other format)"
+              },
+              "metadata": {
+                "type": "object",
+                "description": "Additional metadata about the result",
+                "additionalProperties": true
+              },
+              "error": {
+                "type": "object",
+                "description": "Error information if task failed",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Error message"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "Error code"
+                  },
+                  "stack": {
+                    "type": "string",
+                    "description": "Stack trace (if applicable)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "Aggregated results from all agents",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "in-progress", "completed", "failed", "cancelled"],
+      "description": "Overall task status"
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Overall task progress percentage"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the task started execution"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the task completed"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Task duration in milliseconds",
+      "minimum": 0
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional task metadata",
+      "properties": {
+        "projectContext": {
+          "type": "object",
+          "description": "Project-specific context",
+          "properties": {
+            "language": {
+              "type": "string",
+              "description": "Primary programming language"
+            },
+            "framework": {
+              "type": "string",
+              "description": "Framework or platform"
+            },
+            "workingDirectory": {
+              "type": "string",
+              "description": "Working directory for the task"
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Task IDs this task depends on"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags for categorization",
+          "examples": [["security", "review"], ["documentation", "api"]]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "taskId": "task-1234-abcd",
+      "type": "review-code",
+      "priority": "high",
+      "requester": "user",
+      "timestamp": "2025-11-07T10:30:00Z",
+      "parameters": {
+        "target": "src/components/Header.jsx",
+        "scope": "file",
+        "focus": ["security", "performance"],
+        "constraints": {
+          "timeLimit": 60000,
+          "maxFiles": 1
+        }
+      },
+      "assignedAgents": [
+        {
+          "agentId": "code-reviewer",
+          "subTask": "review-file",
+          "status": "completed",
+          "priority": 1,
+          "startedAt": "2025-11-07T10:30:01Z",
+          "completedAt": "2025-11-07T10:30:45Z",
+          "result": {
+            "success": true,
+            "output": "# Code Review Results\n\n## Security Issues\n- Line 45: XSS vulnerability...",
+            "metadata": {
+              "issuesFound": 3,
+              "bySeverity": {
+                "critical": 1,
+                "high": 0,
+                "medium": 2,
+                "low": 0
+              }
+            }
+          }
+        }
+      ],
+      "status": "completed",
+      "progress": 100,
+      "startedAt": "2025-11-07T10:30:01Z",
+      "completedAt": "2025-11-07T10:30:45Z",
+      "duration": 44000
+    }
+  ]
+}

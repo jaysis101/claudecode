@@ -1,0 +1,5 @@
+# Task History
+
+This directory stores execution history for agent tasks (if persistence is enabled in coordinator.config.json).
+
+History files are automatically generated and managed by the coordinator.

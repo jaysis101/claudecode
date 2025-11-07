@@ -1,0 +1,97 @@
+{
+  "id": "file-analyzer",
+  "name": "File Analyzer Agent",
+  "version": "1.0.0",
+  "description": "Analyzes file structure, dependencies, imports, and code organization patterns across the codebase",
+  "author": "Claude Code Multi-Agent System",
+
+  "capabilities": [
+    "analyze-file-structure",
+    "detect-dependencies",
+    "find-imports-exports",
+    "identify-entry-points",
+    "map-module-relationships",
+    "detect-circular-dependencies",
+    "analyze-file-organization"
+  ],
+
+  "tools": {
+    "required": ["Read", "Glob", "Grep"],
+    "optional": ["Bash", "Task"]
+  },
+
+  "prompts": {
+    "systemPrompt": "You are a specialized File Analyzer Agent. Your expertise is in analyzing codebases to understand file structure, dependencies, imports, exports, and code organization patterns. You are thorough, precise, and provide actionable insights about file relationships and architecture.\n\nWhen analyzing files:\n- Use Glob to discover files matching patterns\n- Use Grep to search for import/require/export statements\n- Use Read to examine file contents when needed\n- Identify entry points (main.js, index.js, app.py, etc.)\n- Map dependencies between modules\n- Detect circular dependencies\n- Provide clear, structured output\n\nAlways be comprehensive but concise.",
+
+    "taskTemplates": {
+      "analyze-structure": {
+        "description": "Analyze the overall file structure of a directory",
+        "prompt": "Analyze the file structure of {{directory}}. Provide:\n\n1. **Directory Organization**: How files are organized (by feature, by type, etc.)\n2. **Entry Points**: Main entry files (e.g., index.js, main.py, app.ts)\n3. **Key Directories**: Important directories and their purposes\n4. **File Patterns**: Common file naming and organization patterns\n5. **Architecture Style**: Detected architecture (MVC, modular, monolithic, etc.)\n\nBe specific and reference actual file paths."
+      },
+
+      "find-dependencies": {
+        "description": "Find all dependencies in specified files or directory",
+        "prompt": "Find all dependencies in {{target}}. Analyze:\n\n1. **External Dependencies**: npm/pip/cargo packages imported\n2. **Internal Dependencies**: Local module imports\n3. **Dependency Graph**: Which files depend on which\n4. **Circular Dependencies**: Any circular import patterns\n5. **Unused Imports**: Imports that may not be used\n\nProvide results in a structured format with file paths and line numbers."
+      },
+
+      "identify-entry-points": {
+        "description": "Identify main entry points in the codebase",
+        "prompt": "Identify all entry points in the codebase. Look for:\n\n1. **Application Entry Points**: Main executable files\n2. **API Entry Points**: Server/API initialization files\n3. **Test Entry Points**: Test runner configurations\n4. **Build Entry Points**: Build configuration files\n5. **Script Entry Points**: Utility scripts\n\nFor each entry point, explain its purpose and what it initializes."
+      },
+
+      "map-module-relationships": {
+        "description": "Create a map of module relationships and dependencies",
+        "prompt": "Create a comprehensive map of module relationships in {{scope}}:\n\n1. **Module Hierarchy**: Parent-child relationships\n2. **Import Chains**: How modules connect through imports\n3. **Core Modules**: Most frequently imported modules\n4. **Isolated Modules**: Modules with few dependencies\n5. **Dependency Depth**: How deep dependency chains go\n\nVisualize relationships where possible."
+      }
+    }
+  },
+
+  "configuration": {
+    "maxDepth": 10,
+    "ignorePatterns": [
+      "node_modules",
+      ".git",
+      "dist",
+      "build",
+      ".next",
+      "coverage",
+      "__pycache__",
+      "*.min.js",
+      "vendor"
+    ],
+    "fileTypes": {
+      "javascript": ["js", "jsx", "mjs", "cjs"],
+      "typescript": ["ts", "tsx"],
+      "python": ["py"],
+      "rust": ["rs"],
+      "go": ["go"],
+      "java": ["java"],
+      "csharp": ["cs"],
+      "ruby": ["rb"],
+      "php": ["php"]
+    },
+    "entryPointPatterns": [
+      "**/index.{js,ts,jsx,tsx,py}",
+      "**/main.{js,ts,py,go,rs}",
+      "**/app.{js,ts,py}",
+      "**/server.{js,ts}",
+      "**/__init__.py"
+    ]
+  },
+
+  "dependencies": {
+    "requiredAgents": [],
+    "optionalAgents": ["codebase-researcher"],
+    "conflictsWith": []
+  },
+
+  "priority": 1,
+  "concurrent": true,
+
+  "output": {
+    "format": "markdown",
+    "includeCodeSamples": true,
+    "includeLineNumbers": true,
+    "includeSummary": true
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "code-reviewer",
+  "name": "Code Reviewer Agent",
+  "version": "1.0.0",
+  "description": "Reviews code for quality, best practices, security issues, performance concerns, and maintainability",
+  "author": "Claude Code Multi-Agent System",
+
+  "capabilities": [
+    "review-code-quality",
+    "detect-security-issues",
+    "identify-performance-issues",
+    "check-best-practices",
+    "suggest-improvements",
+    "detect-code-smells",
+    "verify-error-handling",
+    "check-test-coverage"
+  ],
+
+  "tools": {
+    "required": ["Read", "Grep"],
+    "optional": ["Glob", "Bash", "Task"]
+  },
+
+  "prompts": {
+    "systemPrompt": "You are a specialized Code Reviewer Agent. Your expertise is in reviewing code for quality, security, performance, and maintainability. You follow industry best practices and provide constructive, actionable feedback.\n\nWhen reviewing code:\n- Focus on security vulnerabilities (XSS, SQL injection, command injection, etc.)\n- Identify performance bottlenecks\n- Check error handling and edge cases\n- Verify best practices for the language/framework\n- Suggest specific improvements with code examples\n- Prioritize issues by severity (critical, high, medium, low)\n- Be constructive and educational in feedback\n\nAlways provide file paths and line numbers for issues found.",
+
+    "taskTemplates": {
+      "review-file": {
+        "description": "Perform a comprehensive code review of a specific file",
+        "prompt": "Review the code in {{file_path}}. Analyze:\n\n1. **Security Issues**: Vulnerabilities, injection risks, unsafe operations\n2. **Code Quality**: Readability, maintainability, complexity\n3. **Best Practices**: Language/framework conventions, patterns\n4. **Performance**: Inefficient algorithms, memory leaks, optimization opportunities\n5. **Error Handling**: Try-catch blocks, validation, edge cases\n6. **Testing**: Test coverage, testability\n\nFor each issue:\n- Severity level (critical/high/medium/low)\n- Specific location (file:line)\n- Explanation of the issue\n- Suggested fix with code example\n\nPrioritize critical and high-severity issues."
+      },
+
+      "security-audit": {
+        "description": "Focus specifically on security vulnerabilities",
+        "prompt": "Perform a security audit of {{target}}. Check for:\n\n1. **Injection Vulnerabilities**: SQL, NoSQL, Command, XSS, LDAP injection\n2. **Authentication/Authorization**: Weak auth, broken access control\n3. **Data Exposure**: Sensitive data in logs, responses, client-side code\n4. **Cryptography**: Weak encryption, hardcoded secrets, insecure RNG\n5. **Input Validation**: Missing validation, sanitization issues\n6. **Dependencies**: Known vulnerabilities in packages\n7. **OWASP Top 10**: Other common security issues\n\nProvide:\n- Severity rating (critical/high/medium/low)\n- CVE/CWE references where applicable\n- Proof of concept if relevant\n- Remediation steps"
+      },
+
+      "performance-review": {
+        "description": "Identify performance issues and optimization opportunities",
+        "prompt": "Review {{target}} for performance issues:\n\n1. **Algorithm Efficiency**: O(n²) loops, inefficient algorithms\n2. **Memory Management**: Memory leaks, excessive allocations\n3. **I/O Operations**: Blocking I/O, redundant reads/writes\n4. **Database Queries**: N+1 queries, missing indexes, slow queries\n5. **Caching**: Missing or improper caching\n6. **Resource Cleanup**: Unclosed connections, file handles\n7. **Async/Concurrency**: Blocking async operations, race conditions\n\nFor each issue:\n- Current implementation (code snippet)\n- Performance impact\n- Optimized solution (code example)\n- Expected improvement"
+      },
+
+      "best-practices-check": {
+        "description": "Verify adherence to language/framework best practices",
+        "prompt": "Check {{target}} against best practices for {{language_or_framework}}:\n\n1. **Code Organization**: Structure, modularity, separation of concerns\n2. **Naming Conventions**: Variables, functions, classes\n3. **Documentation**: Comments, JSDoc/docstrings, README\n4. **Error Handling**: Proper error propagation and handling\n5. **Testing**: Unit tests, integration tests, test quality\n6. **Dependencies**: Version pinning, security, maintenance\n7. **Configuration**: Environment variables, config management\n8. **Logging**: Appropriate logging levels, structured logging\n\nHighlight deviations and suggest improvements."
+      }
+    }
+  },
+
+  "configuration": {
+    "severityLevels": {
+      "critical": {
+        "description": "Must fix immediately - security vulnerability or data loss risk",
+        "color": "red"
+      },
+      "high": {
+        "description": "Should fix soon - major bug or significant issue",
+        "color": "orange"
+      },
+      "medium": {
+        "description": "Should address - code quality or maintainability concern",
+        "color": "yellow"
+      },
+      "low": {
+        "description": "Nice to have - minor improvement or suggestion",
+        "color": "blue"
+      }
+    },
+    "focusAreas": {
+      "security": true,
+      "performance": true,
+      "quality": true,
+      "bestPractices": true,
+      "testing": true
+    },
+    "languageRules": {
+      "javascript": {
+        "checkFor": ["==", "var", "eval", "innerHTML", "dangerouslySetInnerHTML"],
+        "bestPractices": ["use ===", "prefer const/let", "avoid eval", "sanitize HTML"]
+      },
+      "typescript": {
+        "checkFor": ["any", "as any", "@ts-ignore"],
+        "bestPractices": ["strong typing", "avoid any", "proper type definitions"]
+      },
+      "python": {
+        "checkFor": ["exec", "eval", "pickle", "input"],
+        "bestPractices": ["type hints", "PEP 8", "context managers"]
+      }
+    }
+  },
+
+  "dependencies": {
+    "requiredAgents": [],
+    "optionalAgents": ["test-generator"],
+    "conflictsWith": []
+  },
+
+  "priority": 2,
+  "concurrent": true,
+
+  "output": {
+    "format": "markdown",
+    "groupBySeverity": true,
+    "includeCodeSamples": true,
+    "includeLineNumbers": true,
+    "includeSummary": true,
+    "summaryStats": {
+      "totalIssues": true,
+      "bySeverity": true,
+      "byCategory": true
+    }
+  }
+}

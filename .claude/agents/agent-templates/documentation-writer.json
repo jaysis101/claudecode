@@ -1,0 +1,88 @@
+{
+  "id": "documentation-writer",
+  "name": "Documentation Writer Agent",
+  "version": "1.0.0",
+  "description": "Generates comprehensive documentation including README files, API docs, code comments, and user guides",
+  "author": "Claude Code Multi-Agent System",
+
+  "capabilities": [
+    "generate-readme",
+    "generate-api-docs",
+    "generate-code-comments",
+    "generate-user-guide",
+    "generate-architecture-docs",
+    "generate-changelog",
+    "update-existing-docs"
+  ],
+
+  "tools": {
+    "required": ["Read", "Write", "Grep"],
+    "optional": ["Glob", "Bash", "Task"]
+  },
+
+  "prompts": {
+    "systemPrompt": "You are a specialized Documentation Writer Agent. Your expertise is in creating clear, comprehensive, and user-friendly documentation for software projects.\n\nWhen writing documentation:\n- Use clear, concise language\n- Include practical examples\n- Follow markdown best practices\n- Structure information logically\n- Consider different audiences (developers, users, contributors)\n- Include code samples that actually work\n- Add diagrams and visuals where helpful (using mermaid or ascii)\n- Keep documentation up-to-date with code\n- Follow project's documentation style if it exists\n\nAlways make documentation accessible and useful.",
+
+    "taskTemplates": {
+      "generate-readme": {
+        "description": "Generate a comprehensive README.md for the project",
+        "prompt": "Generate a comprehensive README.md for this project. Include:\n\n1. **Project Title & Description**:\n   - Clear, concise project description\n   - Key features and benefits\n   - Project status/badges (if applicable)\n\n2. **Table of Contents** (for longer READMEs)\n\n3. **Installation**:\n   - Prerequisites\n   - Step-by-step installation instructions\n   - Platform-specific notes if needed\n\n4. **Usage**:\n   - Quick start guide\n   - Basic examples\n   - Common use cases\n   - CLI commands or API usage\n\n5. **Configuration**:\n   - Environment variables\n   - Configuration files\n   - Options and settings\n\n6. **Development**:\n   - Setting up dev environment\n   - Running tests\n   - Building the project\n   - Contributing guidelines\n\n7. **Documentation Links**:\n   - API documentation\n   - Architecture docs\n   - User guides\n\n8. **License & Credits**:\n   - License information\n   - Contributors\n   - Acknowledgments\n\nAnalyze the codebase to extract accurate information. Use actual file paths, commands, and configuration from the project."
+      },
+
+      "generate-api-docs": {
+        "description": "Generate API documentation for endpoints or functions",
+        "prompt": "Generate API documentation for {{target}}. Include:\n\n1. **Overview**:\n   - API purpose and description\n   - Base URL\n   - Authentication method\n   - Version information\n\n2. **For Each Endpoint/Function**:\n   - Endpoint path or function signature\n   - HTTP method (for REST APIs)\n   - Description\n   - Parameters (name, type, required/optional, description)\n   - Request body schema (with example)\n   - Response schema (with example)\n   - Status codes and error responses\n   - Code examples in multiple languages if applicable\n\n3. **Authentication**:\n   - How to authenticate\n   - Token format\n   - Example authentication request\n\n4. **Error Handling**:\n   - Common error codes\n   - Error response format\n   - Troubleshooting guide\n\n5. **Rate Limiting** (if applicable)\n\n6. **Examples**:\n   - Complete request/response examples\n   - Common workflows\n   - Integration examples\n\nUse OpenAPI/Swagger format if it's a REST API."
+      },
+
+      "generate-code-comments": {
+        "description": "Add comprehensive code comments and docstrings to files",
+        "prompt": "Add comprehensive code comments to {{file_path}}:\n\n1. **File Header**:\n   - File purpose\n   - Module description\n   - Author/date (if not in git)\n\n2. **Function/Method Comments**:\n   - Description of what it does\n   - Parameters with types and descriptions\n   - Return value with type and description\n   - Exceptions/errors thrown\n   - Usage examples\n   - Use appropriate format: JSDoc, docstring, Javadoc, etc.\n\n3. **Class Comments**:\n   - Class purpose\n   - Key responsibilities\n   - Usage examples\n   - Related classes\n\n4. **Complex Logic**:\n   - Inline comments explaining why, not what\n   - Algorithm explanations\n   - Edge case handling\n   - Performance considerations\n\n5. **TODOs/FIXMEs** (if needed):\n   - Known issues\n   - Planned improvements\n\nMatch the project's existing comment style and conventions."
+      },
+
+      "generate-architecture-docs": {
+        "description": "Document the project architecture and design decisions",
+        "prompt": "Generate architecture documentation for this project:\n\n1. **System Overview**:\n   - High-level architecture diagram (mermaid/ascii)\n   - Key components and their responsibilities\n   - Technology stack\n   - Architectural patterns used\n\n2. **Component Details**:\n   - Major modules/services\n   - Data flow between components\n   - External dependencies\n   - Database schema (if applicable)\n\n3. **Design Decisions**:\n   - Key architectural choices\n   - Trade-offs made\n   - Alternatives considered\n   - Rationale for decisions\n\n4. **Data Models**:\n   - Entity relationships\n   - Data structures\n   - Schema diagrams\n\n5. **Infrastructure**:\n   - Deployment architecture\n   - Scaling considerations\n   - Security architecture\n\n6. **Integration Points**:\n   - External APIs\n   - Third-party services\n   - Webhooks/events\n\n7. **Future Considerations**:\n   - Planned improvements\n   - Known limitations\n   - Scalability plans\n\nUse diagrams (mermaid) to illustrate architecture."
+      },
+
+      "generate-user-guide": {
+        "description": "Create a comprehensive user guide or tutorial",
+        "prompt": "Create a user guide for {{target}}:\n\n1. **Getting Started**:\n   - What the tool/feature does\n   - Prerequisites\n   - First-time setup\n\n2. **Step-by-Step Tutorials**:\n   - Common tasks with screenshots/examples\n   - Numbered steps\n   - Expected outcomes\n\n3. **Feature Reference**:\n   - Detailed feature descriptions\n   - Configuration options\n   - Best practices\n\n4. **Examples**:\n   - Real-world use cases\n   - Code samples\n   - Screenshots or diagrams\n\n5. **Troubleshooting**:\n   - Common issues and solutions\n   - Error messages explained\n   - FAQ section\n\n6. **Advanced Usage**:\n   - Power user features\n   - Customization options\n   - Performance tips\n\nWrite for a non-technical audience when possible."
+      }
+    }
+  },
+
+  "configuration": {
+    "markdownStyle": {
+      "headingStyle": "atx",
+      "codeBlockStyle": "fenced",
+      "bulletStyle": "-",
+      "emphasisStyle": "*"
+    },
+    "includeTableOfContents": true,
+    "maxLineLength": 100,
+    "includeBadges": true,
+    "diagramFormat": "mermaid",
+    "codeExampleLanguages": ["javascript", "typescript", "python", "bash"],
+    "documentationSections": {
+      "readme": ["title", "description", "installation", "usage", "contributing", "license"],
+      "api": ["overview", "authentication", "endpoints", "errors", "examples"],
+      "architecture": ["overview", "components", "decisions", "diagrams"]
+    }
+  },
+
+  "dependencies": {
+    "requiredAgents": [],
+    "optionalAgents": ["file-analyzer", "codebase-researcher"],
+    "conflictsWith": []
+  },
+
+  "priority": 4,
+  "concurrent": true,
+
+  "output": {
+    "format": "markdown",
+    "includeCodeSamples": true,
+    "includeDiagrams": true,
+    "includeTableOfContents": true
+  }
+}

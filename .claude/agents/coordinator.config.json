@@ -1,0 +1,62 @@
+{
+  "$schema": "./protocols/coordinator-schema.json",
+  "version": "1.0.0",
+  "description": "Multi-agent coordinator configuration for Claude Code",
+
+  "coordinator": {
+    "enabled": true,
+    "maxConcurrentAgents": 5,
+    "taskTimeout": 300000,
+    "retryAttempts": 3,
+    "logLevel": "info"
+  },
+
+  "agents": {
+    "builtIn": [
+      "file-analyzer",
+      "code-reviewer",
+      "test-generator",
+      "documentation-writer",
+      "codebase-researcher"
+    ],
+    "custom": [],
+    "disabled": []
+  },
+
+  "communication": {
+    "protocol": "task-delegation",
+    "messageFormat": "json",
+    "persistHistory": true,
+    "historyPath": ".claude/agents/.history"
+  },
+
+  "integrations": {
+    "claudeCode": {
+      "version": "1.0",
+      "useClaudeTools": true,
+      "availableTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Task"
+      ],
+      "parallelExecution": true
+    }
+  },
+
+  "taskQueue": {
+    "enabled": true,
+    "maxQueueSize": 50,
+    "priorityLevels": ["critical", "high", "normal", "low"],
+    "defaultPriority": "normal"
+  },
+
+  "reporting": {
+    "verboseOutput": false,
+    "progressUpdates": true,
+    "summaryOnCompletion": true
+  }
+}

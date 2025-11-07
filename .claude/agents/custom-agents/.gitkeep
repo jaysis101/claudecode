@@ -1,0 +1,35 @@
+# Custom Agents Directory
+
+Place your custom agent JSON files here.
+
+## Creating a Custom Agent
+
+1. Copy `.claude/agents/agent-templates/base-agent.json` to this directory
+2. Rename it to `your-agent-name.json`
+3. Customize the agent definition (see base-agent.json for instructions)
+4. Add your agent ID to `.claude/agents/coordinator.config.json` under `agents.custom`
+5. Use your agent with `/agent your-task-name target`
+
+## Example
+
+Create a custom SQL optimizer agent:
+
+```bash
+cp .claude/agents/agent-templates/base-agent.json .claude/agents/custom-agents/sql-optimizer.json
+```
+
+Edit `sql-optimizer.json` and customize for SQL optimization tasks.
+
+Add to `coordinator.config.json`:
+```json
+{
+  "agents": {
+    "custom": ["sql-optimizer"]
+  }
+}
+```
+
+Use it:
+```
+/agent optimize-query database/queries.sql
+```
